@@ -155,6 +155,8 @@ fun HomeScreen(
     artworkMotion: Boolean = true,
     /** The Replay year story's button beside the wordmark, or null for none. See [ReplayYearButton]. */
     replayYear: ReplayYearBadge? = null,
+    /** A block drawn under the heading, above Top Picks — Pattukal's Magic Cube. Null for none. */
+    cubeContent: (@Composable () -> Unit)? = null,
 ) {
     // Top Picks' pictures and motion wait for the feed — see LocalArtworkImages.
     val feedReady = state !is UiState.Loading
@@ -188,6 +190,9 @@ fun HomeScreen(
         ) {
             if (title != null) {
                 item { HomeTitle(title, replayYear) }
+            }
+            if (cubeContent != null) {
+                item(key = "music-cube") { cubeContent() }
             }
             if (!signedIn && onSignIn != null) {
                 item {

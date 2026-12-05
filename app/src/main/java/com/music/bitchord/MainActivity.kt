@@ -3603,6 +3603,21 @@ private fun BitChordApp(
                                 // Nothing on Home is seen while the greeting covers it.
                                 artworkMotion = artworkMotion,
                                 replayYear = replayYearBadge,
+                                cubeContent = com.music.bitchord.ui.immersive.musicCubeContent(
+                                    songs = (visibleHomeState as? UiState.Success)?.data
+                                        ?.asSequence()
+                                        ?.flatMap { it.items.asSequence() }
+                                        ?.mapNotNull(shelfSong)
+                                        ?.distinctBy { it.videoId }
+                                        ?.take(6)
+                                        ?.toList()
+                                        .orEmpty(),
+                                    currentVideoId = player.song?.videoId,
+                                    onPlay = { picked ->
+                                        playRadio(picked, QueueSource("Music Cube", PlaybackSourceType.HOME))
+                                    },
+                                    onTogglePlayPause = togglePlayPause,
+                                ),
                                 onTopPickLongPress = { pick ->
                                     pick.browseId?.let { browseId ->
                                         onShelfLongPress(

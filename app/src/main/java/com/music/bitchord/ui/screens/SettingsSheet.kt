@@ -251,6 +251,9 @@ fun SettingsScreen(
     val bestPart by AppSettings.showBestPart.collectAsStateWithLifecycle()
     val listenTogetherButton by AppSettings.showListenTogetherButton.collectAsStateWithLifecycle()
     val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val cubeEnabled by AppSettings.musicCubeEnabled.collectAsStateWithLifecycle()
+    val cubeReduced by AppSettings.musicCubeReducedMotion.collectAsStateWithLifecycle()
+    val cubeGrid by AppSettings.musicCubeGrid.collectAsStateWithLifecycle()
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val disableBlendEffects by AppSettings.disableBlendEffects.collectAsStateWithLifecycle()
     val liquidGlass by AppSettings.liquidGlass.collectAsStateWithLifecycle()
@@ -1149,6 +1152,42 @@ fun SettingsScreen(
                         )
                     },
                     onClick = { AppSettings.setReduceAnimation(!reduceAnimation) },
+                )
+            }
+            val cubeEnabledTitle = "Magic Cube"
+            row(cubeEnabledTitle, "music cube", "home", "pattukal") {
+                SettingsRow(
+                    icon = SfIcons.MotionPhotosOff,
+                    title = cubeEnabledTitle,
+                    subtitle = "A turnable glass cube of songs on Home. Swipe to turn it, tap to play.",
+                    trailing = {
+                        IosSwitch(checked = cubeEnabled, onCheckedChange = AppSettings::setMusicCubeEnabled)
+                    },
+                    onClick = { AppSettings.setMusicCubeEnabled(!cubeEnabled) },
+                )
+            }
+            val cubeReducedTitle = "Magic Cube: reduce motion"
+            row(cubeReducedTitle, "music cube", "motion") {
+                SettingsRow(
+                    icon = SfIcons.MotionPhotosOff,
+                    title = cubeReducedTitle,
+                    subtitle = "Snap between faces instead of springing.",
+                    trailing = {
+                        IosSwitch(checked = cubeReduced, onCheckedChange = AppSettings::setMusicCubeReducedMotion)
+                    },
+                    onClick = { AppSettings.setMusicCubeReducedMotion(!cubeReduced) },
+                )
+            }
+            val cubeGridTitle = "Magic Cube: grid view"
+            row(cubeGridTitle, "music cube", "grid", "accessibility") {
+                SettingsRow(
+                    icon = SfIcons.MotionPhotosOff,
+                    title = cubeGridTitle,
+                    subtitle = "Show the six songs as a flat grid instead of a cube.",
+                    trailing = {
+                        IosSwitch(checked = cubeGrid, onCheckedChange = AppSettings::setMusicCubeGrid)
+                    },
+                    onClick = { AppSettings.setMusicCubeGrid(!cubeGrid) },
                 )
             }
             val reduceDynamicBlurTitle = stringResource(R.string.reduce_dynamic_blur)

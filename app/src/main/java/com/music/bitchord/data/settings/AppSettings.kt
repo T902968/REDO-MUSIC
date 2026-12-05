@@ -247,6 +247,12 @@ object AppSettings {
      */
     val wifiOnlyDownloads = MutableStateFlow(true)
 
+    /** Pattukal's Magic Cube on Home: a turnable glass cube whose faces are songs. */
+    val musicCubeEnabled = MutableStateFlow(true)
+    val musicCubeReducedMotion = MutableStateFlow(false)
+    /** Shows the cube's six songs as a flat grid instead (also used with a screen reader). */
+    val musicCubeGrid = MutableStateFlow(false)
+
     /**
      * Keep ordinary downloads in Music/BitChord where other music apps can see
      * them. Off (the default) keeps downloads in this app's private storage.
@@ -1051,6 +1057,9 @@ object AppSettings {
         migrateDownloadQuality()
         downloadQuality.value = readDownloadQuality()
         wifiOnlyDownloads.value = prefs.getBoolean(KEY_WIFI_ONLY_DOWNLOADS, true)
+        musicCubeEnabled.value = prefs.getBoolean(KEY_MUSIC_CUBE_ENABLED, true)
+        musicCubeReducedMotion.value = prefs.getBoolean(KEY_MUSIC_CUBE_REDUCED_MOTION, false)
+        musicCubeGrid.value = prefs.getBoolean(KEY_MUSIC_CUBE_GRID, false)
         exportDownloads.value = prefs.getBoolean(KEY_EXPORT_DOWNLOADS, false)
         syncDownloadedPlaylists.value = prefs.getBoolean(KEY_SYNC_DOWNLOADED_PLAYLISTS, false)
         downloadLikedSongs.value = prefs.getBoolean(KEY_DOWNLOAD_LIKED_SONGS, false)
@@ -1371,6 +1380,21 @@ object AppSettings {
     fun setDownloadQuality(value: DownloadQuality) {
         downloadQuality.value = value
         prefs.edit().putString(KEY_QUALITY_DOWNLOAD, value.name).apply()
+    }
+
+    fun setMusicCubeEnabled(value: Boolean) {
+        musicCubeEnabled.value = value
+        prefs.edit().putBoolean(KEY_MUSIC_CUBE_ENABLED, value).apply()
+    }
+
+    fun setMusicCubeReducedMotion(value: Boolean) {
+        musicCubeReducedMotion.value = value
+        prefs.edit().putBoolean(KEY_MUSIC_CUBE_REDUCED_MOTION, value).apply()
+    }
+
+    fun setMusicCubeGrid(value: Boolean) {
+        musicCubeGrid.value = value
+        prefs.edit().putBoolean(KEY_MUSIC_CUBE_GRID, value).apply()
     }
 
     fun setWifiOnlyDownloads(value: Boolean) {
@@ -2411,6 +2435,9 @@ object AppSettings {
     private const val KEY_UPGRADE_LENGTH_SLACK_SECONDS = "upgrade_length_slack_seconds"
     private const val KEY_QUALITY_DOWNLOAD = "audio_quality_download"
     private const val KEY_WIFI_ONLY_DOWNLOADS = "wifi_only_downloads"
+    private const val KEY_MUSIC_CUBE_ENABLED = "music_cube_enabled"
+    private const val KEY_MUSIC_CUBE_REDUCED_MOTION = "music_cube_reduced_motion"
+    private const val KEY_MUSIC_CUBE_GRID = "music_cube_grid"
     private const val KEY_EXPORT_DOWNLOADS = "export_downloads"
     private const val KEY_SYNC_DOWNLOADED_PLAYLISTS = "sync_downloaded_playlists"
     private const val KEY_DOWNLOAD_LIKED_SONGS = "download_liked_songs"

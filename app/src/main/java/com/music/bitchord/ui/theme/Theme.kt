@@ -23,28 +23,42 @@ import com.music.bitchord.data.settings.AppFont
 // spots (Replay's rank badge) that want that specific red regardless of theme.
 val AccentRed = Color(0xFFFA2D48)
 
+// Pattukal's palette: brand violet over deep indigo-black, with cyan and blue
+// as the secondary accents of its liquid-glass look.
+val PattukalViolet = Color(0xFF9C67FF)
+val PattukalCyan = Color(0xFF19D8FF)
+val PattukalBlue = Color(0xFF5B8CFF)
+
 private val DarkColors = darkColorScheme(
-    primary = Color.White,
-    onPrimary = Color.Black,
-    background = Color.Black,
-    onBackground = Color.White,
-    surface = Color(0xFF0D0D0F),
-    onSurface = Color.White,
-    surfaceVariant = Color(0xFF1C1C1E),
-    onSurfaceVariant = Color(0xFF8E8E93),
-    outline = Color(0xFF2C2C2E),
+    primary = PattukalViolet,
+    onPrimary = Color(0xFF12082B),
+    secondary = PattukalCyan,
+    onSecondary = Color(0xFF00252D),
+    tertiary = PattukalBlue,
+    onTertiary = Color(0xFF031638),
+    background = Color(0xFF090812),
+    onBackground = Color(0xFFEFEBFF),
+    surface = Color(0xFF110F1E),
+    onSurface = Color(0xFFEFEBFF),
+    surfaceVariant = Color(0xFF1D1A30),
+    onSurfaceVariant = Color(0xFFB6B0D0),
+    outline = Color(0xFF2E2A4A),
 )
 
 private val LightColors = lightColorScheme(
-    primary = Color.Black,
+    primary = Color(0xFF6A3DE0),
     onPrimary = Color.White,
-    background = Color.White,
-    onBackground = Color.Black,
-    surface = Color(0xFFF7F7F9),
-    onSurface = Color.Black,
-    surfaceVariant = Color(0xFFF2F2F7),
-    onSurfaceVariant = Color(0xFF6E6E73),
-    outline = Color(0xFFE5E5EA),
+    secondary = Color(0xFF008DAA),
+    onSecondary = Color.White,
+    tertiary = Color(0xFF2F5FD8),
+    onTertiary = Color.White,
+    background = Color(0xFFFAF8FF),
+    onBackground = Color(0xFF14102A),
+    surface = Color(0xFFF3F0FC),
+    onSurface = Color(0xFF14102A),
+    surfaceVariant = Color(0xFFEAE6F7),
+    onSurfaceVariant = Color(0xFF5E5878),
+    outline = Color(0xFFD9D3EC),
 )
 
 /**
