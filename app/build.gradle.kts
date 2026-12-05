@@ -113,7 +113,9 @@ android {
 
     splits {
         abi {
-            isEnable = true
+            // -PsingleApk builds one APK holding every ABI (a universal build)
+            // instead of one per ABI plus a universal copy — see test-apk.yml.
+            isEnable = !providers.gradleProperty("singleApk").isPresent
             reset()
             include("armeabi-v7a", "arm64-v8a", "x86_64")
             isUniversalApk = true

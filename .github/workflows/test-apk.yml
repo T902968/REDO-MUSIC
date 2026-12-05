@@ -1,15 +1,16 @@
-name: Test APK
+name: REDO APK
 
-# Builds an installable debug APK (no secrets or signing key needed) so UI work
-# on a branch can be tried on a phone. The "dev" flavor installs next to the
-# normal app instead of replacing it.
+# One installable, optimised APK (R8 + resource shrinking, every ABI in one
+# file) signed with the debug key, so it needs no secrets and installs on any
+# phone. It uses the "benchmark" build type: the release build under its own
+# package (com.music.bitchord.benchmark), so it sits next to other installs.
 on:
   push:
     branches: [pattukal-ui]
   workflow_dispatch:
 
 jobs:
-  build-dev-debug:
+  build-redo-apk:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -25,14 +26,22 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build Dev Debug APK
-        run: ./gradlew :app:assembleDevDebug --stacktrace
+      - name: Build optimised universal APK
+        run: ./gradlew :app:assembleProdBenchmark -PsingleApk --stacktrace
+
+      - name: Name the APK redo.apk
+        run: |
+          set -e
+          ls -la app/build/outputs/apk/prod/benchmark/
+          test "$(ls app/build/outputs/apk/prod/benchmark/*.apk | wc -l)" = 1
+          mkdir -p dist
+          cp app/build/outputs/apk/prod/benchmark/*.apk dist/redo.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: pattukal2-dev-debug
-          path: app/build/outputs/apk/dev/debug/*.apk
+          name: redo
+          path: dist/redo.apk
           if-no-files-found: error
 
       - name: Upload build reports on failure
