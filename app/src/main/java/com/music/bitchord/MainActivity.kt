@@ -5909,6 +5909,8 @@ private fun BitChordApp(
             )
         }
 
+        com.music.bitchord.ui.components.RatePromptHost()
+
         if (showTranslationLanguage) {
             BackHandler { showTranslationLanguage = false }
             TranslationLanguageDialog(

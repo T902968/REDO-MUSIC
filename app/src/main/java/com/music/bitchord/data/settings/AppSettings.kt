@@ -253,6 +253,13 @@ object AppSettings {
     /** Shows the cube's six songs as a flat grid instead (also used with a screen reader). */
     val musicCubeGrid = MutableStateFlow(false)
 
+    /** The 1-5 stars the user gave REDO in the in-app prompt; 0 until they rate. */
+    val appRating = MutableStateFlow(0)
+    /** True from picking a language until the rating prompt is submitted or closed. */
+    val ratingPromptPending = MutableStateFlow(false)
+    /** The prompt appears once; closing it counts. */
+    private var ratingPromptDone = false
+
     /**
      * Keep ordinary downloads in Music/BitChord where other music apps can see
      * them. Off (the default) keeps downloads in this app's private storage.
@@ -1060,6 +1067,9 @@ object AppSettings {
         musicCubeEnabled.value = prefs.getBoolean(KEY_MUSIC_CUBE_ENABLED, true)
         musicCubeReducedMotion.value = prefs.getBoolean(KEY_MUSIC_CUBE_REDUCED_MOTION, false)
         musicCubeGrid.value = prefs.getBoolean(KEY_MUSIC_CUBE_GRID, false)
+        appRating.value = prefs.getInt(KEY_APP_RATING, 0)
+        ratingPromptDone = prefs.getBoolean(KEY_RATING_PROMPT_DONE, false)
+        ratingPromptPending.value = prefs.getBoolean(KEY_RATING_PROMPT_PENDING, false) && !ratingPromptDone
         exportDownloads.value = prefs.getBoolean(KEY_EXPORT_DOWNLOADS, false)
         syncDownloadedPlaylists.value = prefs.getBoolean(KEY_SYNC_DOWNLOADED_PLAYLISTS, false)
         downloadLikedSongs.value = prefs.getBoolean(KEY_DOWNLOAD_LIKED_SONGS, false)
@@ -1390,6 +1400,30 @@ object AppSettings {
     fun setMusicCubeReducedMotion(value: Boolean) {
         musicCubeReducedMotion.value = value
         prefs.edit().putBoolean(KEY_MUSIC_CUBE_REDUCED_MOTION, value).apply()
+    }
+
+    /** Called when a language is picked. Persisted, because choosing a language recreates the activity. */
+    fun requestRatingPrompt() {
+        if (ratingPromptDone) return
+        ratingPromptPending.value = true
+        prefs.edit().putBoolean(KEY_RATING_PROMPT_PENDING, true).apply()
+    }
+
+    fun submitRating(stars: Int) {
+        appRating.value = stars.coerceIn(1, 5)
+        finishRatingPrompt()
+        prefs.edit().putInt(KEY_APP_RATING, appRating.value).apply()
+    }
+
+    fun dismissRatingPrompt() = finishRatingPrompt()
+
+    private fun finishRatingPrompt() {
+        ratingPromptDone = true
+        ratingPromptPending.value = false
+        prefs.edit()
+            .putBoolean(KEY_RATING_PROMPT_DONE, true)
+            .putBoolean(KEY_RATING_PROMPT_PENDING, false)
+            .apply()
     }
 
     fun setMusicCubeGrid(value: Boolean) {
@@ -2438,6 +2472,9 @@ object AppSettings {
     private const val KEY_MUSIC_CUBE_ENABLED = "music_cube_enabled"
     private const val KEY_MUSIC_CUBE_REDUCED_MOTION = "music_cube_reduced_motion"
     private const val KEY_MUSIC_CUBE_GRID = "music_cube_grid"
+    private const val KEY_APP_RATING = "app_rating"
+    private const val KEY_RATING_PROMPT_DONE = "rating_prompt_done"
+    private const val KEY_RATING_PROMPT_PENDING = "rating_prompt_pending"
     private const val KEY_EXPORT_DOWNLOADS = "export_downloads"
     private const val KEY_SYNC_DOWNLOADED_PLAYLISTS = "sync_downloaded_playlists"
     private const val KEY_DOWNLOAD_LIKED_SONGS = "download_liked_songs"

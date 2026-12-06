@@ -111,6 +111,14 @@ android {
         buildConfigField("String", "UPDATE_APK_PREFIX", "\"BitChord-\"")
     }
 
+    // The one-APK build (-PsingleApk) ships only the two ABIs real phones use,
+    // dropping the x86 emulator libraries, which are the bulk of the native size.
+    if (providers.gradleProperty("singleApk").isPresent) {
+        defaultConfig {
+            ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+        }
+    }
+
     splits {
         abi {
             // -PsingleApk builds one APK holding every ABI (a universal build)

@@ -209,6 +209,7 @@ fun AppLanguageDialog(
                         language = language,
                         selected = com.music.bitchord.data.LocaleTags.normalizeAppTag(language.tag) == currentLanguage,
                         onClick = {
+                            AppSettings.requestRatingPrompt()
                             AppCompatDelegate.setApplicationLocales(
                                 LocaleListCompat.forLanguageTags(language.tag),
                             )
